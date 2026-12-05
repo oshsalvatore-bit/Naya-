@@ -7,6 +7,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .container{background:#1b263b;border:1px solid #415a77;border-radius:14px;max-width:600px;width:100%;padding:28px 22px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 h1{font-size:1.45rem;margin-bottom:8px;text-align:center}
 ol.steps{text-align:left;font-size:.92rem;color:#cbd5e1;line-height:1.5;margin:0 0 8px 20px}ol.steps li{margin-bottom:10px}ol.steps b{color:#fff}
+#appPick{background:#0f2236;border:1px solid #2c4560;border-radius:10px;padding:12px;margin:6px 0 4px}
+.pickLabel{font-size:.85rem;color:#38bdf8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;text-align:center}
+.pickRow{display:flex;gap:8px;flex-wrap:wrap}
+.pickRow button{flex:1 1 28%;min-width:90px;background:#1b263b;color:#cbd5e1;border:1px solid #415a77;border-radius:8px;padding:10px 6px;font-size:.88rem;font-weight:600;cursor:pointer}
+.pickRow button small{display:block;font-weight:400;font-size:.72rem;opacity:.8;margin-top:2px}
+.pickRow button.on{background:#0077b6;color:#fff;border-color:#38bdf8}
 p.subtitle{font-size:.93rem;color:#cbd5e1;line-height:1.5;margin-bottom:24px;text-align:center}
 .category-title{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:#38bdf8;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid #334155}
 .batch{background:#0f2236;border:1px solid #2c4560;border-radius:10px;padding:14px;margin-bottom:12px}
@@ -30,9 +36,15 @@ p.subtitle{font-size:.93rem;color:#cbd5e1;line-height:1.5;margin-bottom:24px;tex
 <ol class="steps">
 <li>Pick a batch and tap the <b>gray button</b> (<b>Both</b> or <b>All</b>). That sends the letter in every language in one email.</li>
 <li>Your email app opens with everything filled in. Replace <b>[Your Name]</b>, <b>[Your City, Country]</b> and <b>[Your Email]</b> at the bottom, then hit <b>Send</b>.</li>
-<li><b>Email body empty?</b> The letter is already copied. Tap in the body and choose <b>Paste</b>.</li>
-<li><b>Still not working?</b> Use the <b>blue buttons</b> to send each language as its own email.</li>
+<li><b>Email body empty or not working?</b> Use the <b>blue buttons</b> to send each language as its own email. Shorter emails load more reliably.</li>
 </ol>
+<div id="appPick">
+<div class="pickLabel">Open emails with:</div>
+<div class="pickRow">
+<button data-app="default" onclick="setApp('default')">Mail app<small>your phone's default</small></button>
+<button data-app="gmail" onclick="setApp('gmail')">Gmail app<small>if installed</small></button>
+<button data-app="gmailweb" onclick="setApp('gmailweb')">Gmail website<small>in your browser</small></button>
+</div></div>
 <div id="list"></div>
 </div>
 <div id="status">Letter copied ✓</div>
@@ -240,14 +252,14 @@ Sincerely,
         secondGreeting: "Estimada Dirección Ejecutiva y Equipo de Comunicación de Loro Parque:"
       },
       "2A": {
-        recipients: "marmam_org@mail.ru,marmam.council@gmail.com,vniro@vniro.ru,dolgikh@vniro.ru",
+        recipients: "marmam_org@mail.ru,vniro@vniro.ru,dolgikh@vniro.ru",
         subject: "Mitigating Isolation Risks for Naya (Orcinus orca) / Научно-экспертный запрос: предотвращение рисков изоляции косатки Наи",
         lang: "ru",
         enGreeting: "Dear Council for Marine Mammals Board and VNIRO Directorate,",
         secondGreeting: "Уважаемый Совет по морским млекопитающим и руководство ВНИРО,"
       },
       "2B": {
-        recipients: "bizikov@vniro.ru,boltnev@vniro.ru,kiren@enyo.affrc.go.jp",
+        recipients: "bizikov@vniro.ru,aboltnev@vniro.ru",
         subject: "Консультация по исследованиям китообразных и экотипам: варианты международного перевода косатки Наи / 鯨類研究および生態型に関するご相談：シャチ「ナヤ」の国際移送の選択肢について",
         langs: ["en","ru","ja"],
         greetings: {
@@ -275,7 +287,7 @@ Sincerely,
         greetings: { en: "Dear Dr. Dipani Sutaria, Dr. Karen Stockin, and the SMM Conservation & Ethics Committees," }
       },
       "3A": {
-        recipients: "vopros@rpn.gov.ru,cites_china@forestry.gov.cn,englishwebsite@forestry.gov.cn",
+        recipients: "os@rpn.gov.ru,cites_china@forestry.gov.cn,englishwebsite@forestry.gov.cn",
         subject: "Запрос по вопросам СИТЕС и двустороннего сотрудничества в области охраны дикой природы: гуманный перевод косатки (Orcinus orca) / 《濒危野生动植物种国际贸易公约》（CITES）及双边野生动物合作咨询：虎鲸（Orcinus orca）的人道转移",
         langs: ["ru","zh"],
         greetings: {
@@ -311,7 +323,7 @@ Sincerely,
         }
       },
       "3E": {
-        recipients: "sgracia@miteco.es,nvallejo@miteco.es,bzn-cites@comercio.gob.es,cites.sscc@comercio.mineco.es",
+        recipients: "sgracia@miteco.es,nvallejo@miteco.es",
         subject: "Endangered Species & CITES Permitting Consultation: Orcinus orca Welfare Transfer / Consulta sobre Especies Amenazadas y Permisos CITES: Traslado por Bienestar de Orcinus orca",
         langs: ["en","es"],
         greetings: {
@@ -320,7 +332,7 @@ Sincerely,
         }
       },
       "3F": {
-        recipients: "sgsoivre.sscc@comercio.gob.es,tenerife.cice@comercio.mineco.es,madrid.cice@comercio.mineco.es",
+        recipients: "tenerife.cice@comercio.mineco.es,madrid.cice@comercio.mineco.es",
         subject: "Inspection & Transport Protocol Inquiry: International Cetacean Relocation (Naya) / Consulta sobre Protocolos de Inspección y Transporte: Traslado Internacional de Cetáceos (Naya)",
         langs: ["en","es"],
         greetings: {
@@ -329,7 +341,7 @@ Sincerely,
         }
       },
       "4A": {
-        recipients: "chinaemb_ru@mfa.gov.cn,chiemb@microdin.ru,embassybeijing@mid.ru,culturebeijing@mid.ru",
+        recipients: "chinaemb_ru@mfa.gov.cn,embassybeijing@mid.ru,culturebeijing@mid.ru",
         subject: "Bilateral Humanitarian & Scientific Cooperation: Relocation of Orca Naya / Двустороннее научное и гуманитарное сотрудничество: перевод косатки Наи / 双边人道与科学合作：虎鲸 Naya 的转移方案",
         langs: ["en","ru","zh"],
         greetings: {
@@ -359,7 +371,7 @@ Sincerely,
         }
       },
       "4D": {
-        recipients: "info.canarias@consuladorusia.com,ruscons_sapporo@pop01.odn.ne.jp",
+        recipients: "info.canarias@consuladorusia.com,ruscons.sapporo@gmail.com,caa09680@pop01.odn.ne.jp",
         subject: "Regional Diplomatic & Environmental Inquiry: International Relocation of Orca Naya / Consulta Diplomática y Ambiental Regional: Traslado Internacional de la Orca Naya / Региональный дипломатический и природоохранный запрос: международный перевод косатки Наи / 地域外交および環境に関するご相談：シャチ「ナヤ」の国際移送について",
         langs: ["en","es","ru","ja"],
         greetings: {
@@ -370,12 +382,12 @@ Sincerely,
         }
       },
       "5A": {
-        recipients: "state.legal@gov.ru,info@minobrnauki.gov.ru",
+        recipients: "info@minobrnauki.gov.ru",
         subject: "Обращение по вопросу сохранения и международного перевода косатки Наи / Appeal Regarding the Welfare & Transfer of Naya (Orcinus orca)",
         langs: ["en","ru"],
         greetings: {
-          en: "Dear Mr. Edelgeriyev, Ms. Brycheva, Presidential Executive Office Legal Directorate, and Ministry of Science and Higher Education Leadership,",
-          ru: "Уважаемые Руслан Сайд-Хусайнович, Лариса Игоревна, Государственно-правовое управление Президента и руководство Министерства науки и высшего образования,"
+          en: "Dear Leadership of the Ministry of Science and Higher Education of the Russian Federation,",
+          ru: "Уважаемое руководство Министерства науки и высшего образования Российской Федерации,"
         }
       },
       "5B": {
@@ -398,22 +410,22 @@ Sincerely,
       "1E":{title:"Batch 1E: Shanghai Ocean Aquarium Conservation & Curatorial Team",to:"edu@, ticketing@, tasales@sh-aquarium.com"},
       "1F":{title:"Batch 1F: Loro Parque & Loro Parque Fundación Leadership",to:"lpf@, adjunto@, adminlpf1@loroparque-fundacion.org"},
       "1G":{title:"Batch 1G: Loro Parque Executive Management & Communications",to:"dir.comunicacion@, redaccion@, info@, Comercial@loroparque.com"},
-      "2A":{title:"Batch 2A: Council for Marine Mammals & VNIRO",to:"marmam_org@mail.ru, marmam.council@gmail.com, vniro@, dolgikh@vniro.ru"},
-      "2B":{title:"Batch 2B: VNIRO Researchers & Japan Far Seas Fisheries Institute",to:"bizikov@, boltnev@vniro.ru, kiren@enyo.affrc.go.jp"},
+      "2A":{title:"Batch 2A: Council for Marine Mammals & VNIRO",to:"marmam_org@mail.ru, vniro@, dolgikh@vniro.ru"},
+      "2B":{title:"Batch 2B: VNIRO Researchers & Japan Far Seas Fisheries Institute",to:"bizikov@, aboltnev@vniro.ru"},
       "2C":{title:"Batch 2C: AIZA & EAZA (Zoo & Aquarium Associations)",to:"info@aiza.org.es, info@eaza.net, advocacy@eaza.net"},
       "2D":{title:"Batch 2D: Society for Marine Mammalogy Leadership",to:"admin@, president@, members@marinemammalscience.org"},
       "2E":{title:"Batch 2E: SMM Conservation & Ethics Committees",to:"conservation@, ethicschair@marinemammalscience.org"},
-      "3A":{title:"Batch 3A: CITES Authorities of Russia & China",to:"vopros@rpn.gov.ru, cites_china@, englishwebsite@forestry.gov.cn"},
+      "3A":{title:"Batch 3A: CITES Authorities of Russia & China",to:"os@rpn.gov.ru, cites_china@, englishwebsite@forestry.gov.cn"},
       "3B":{title:"Batch 3B: Chinese Wildlife & CITES Permitting Contacts",to:"chenlinnfga@outlook.com, chinasywu@sina.com, mofwai@163bj.com"},
       "3C":{title:"Batch 3C: Japan METI & European Commission (DG Environment)",to:"qqfcbh@meti.go.jp, cristina.de-avila@, eric.mamer@, florika.fink-hooijer@ec.europa.eu"},
       "3D":{title:"Batch 3D: Spain MITECO Marine Biodiversity & CITES",to:"bzn-cites@, buzon-sgb@, fguil@miteco.es"},
-      "3E":{title:"Batch 3E: Spain Endangered Species & CITES Administrative Authority",to:"sgracia@, nvallejo@miteco.es, bzn-cites@comercio.gob.es, cites.sscc@comercio.mineco.es"},
-      "3F":{title:"Batch 3F: Spain SOIVRE Inspection Authorities",to:"sgsoivre.sscc@comercio.gob.es, tenerife.cice@, madrid.cice@comercio.mineco.es"},
-      "4A":{title:"Batch 4A: Chinese Embassy in Moscow & Russian Embassy in Beijing",to:"chinaemb_ru@mfa.gov.cn, chiemb@microdin.ru, embassybeijing@, culturebeijing@mid.ru"},
+      "3E":{title:"Batch 3E: Spain Endangered Species & CITES Administrative Authority",to:"sgracia@, nvallejo@miteco.es"},
+      "3F":{title:"Batch 3F: Spain SOIVRE Inspection Authorities",to:"tenerife.cice@, madrid.cice@comercio.mineco.es"},
+      "4A":{title:"Batch 4A: Chinese Embassy in Moscow & Russian Embassy in Beijing",to:"chinaemb_ru@mfa.gov.cn, embassybeijing@, culturebeijing@mid.ru"},
       "4B":{title:"Batch 4B: Spanish Embassy in Moscow & Russian Embassy in Madrid",to:"emb.moscu@, cog.moscu@maec.es, embrues@mid.ru, embrues@infonegocio.com"},
       "4C":{title:"Batch 4C: Japanese Embassy in Moscow & Russian Embassy in Tokyo",to:"japan-info@, ryojijp@mw.mofa.go.jp, tokyo@, visajp@mid.ru"},
-      "4D":{title:"Batch 4D: Russian Consulates in the Canary Islands & Sapporo",to:"info.canarias@consuladorusia.com, ruscons_sapporo@pop01.odn.ne.jp"},
-      "5A":{title:"Batch 5A: Presidential Executive Office & Ministry of Science (Russia)",to:"state.legal@gov.ru, info@minobrnauki.gov.ru"},
+      "4D":{title:"Batch 4D: Russian Consulates in the Canary Islands & Sapporo",to:"info.canarias@consuladorusia.com, ruscons.sapporo@gmail.com, caa09680@pop01.odn.ne.jp"},
+      "5A":{title:"Batch 5A: Ministry of Science and Higher Education (Russia)",to:"info@minobrnauki.gov.ru"},
       "5B":{title:"Batch 5B: Russian Geographical Society & Rosneft",to:"rgo@rgo.ru, postman@rosneft.ru"}
     };
     const langName={en:"English",ru:"Русский",zh:"中文",es:"Español",ja:"日本語"};
@@ -434,12 +446,32 @@ Sincerely,
       const b=batches[id],body=bodyFor(id,mode);
       return "mailto:"+b.recipients+"?subject="+encodeURIComponent(b.subject)+"&body="+encodeURIComponent(body.replace(/\r?\n/g,"\r\n"));
     }
-    function copyNow(id,mode){
-      // copy as a backup without delaying the link (keeps the tap "direct" so in-app browsers allow it)
-      const body=bodyFor(id,mode);
-      try{navigator.clipboard.writeText(body).then(showCopied).catch(()=>{})}catch(e){}
-      try{const a=document.createElement("textarea");a.value=body;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();if(document.execCommand("copy"))showCopied();a.remove()}catch(e){}
+    let mailApp="default";
+    try{mailApp=localStorage.getItem("nayaMailApp")||"default"}catch(e){}
+    function gmailWeb(b,body){
+      return "https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(b.recipients)+"&su="+encodeURIComponent(b.subject)+"&body="+encodeURIComponent(body);
     }
+    function linkFor(id,mode){
+      const b=batches[id],body=bodyFor(id,mode).replace(/\r?\n/g,"\r\n");
+      if(mailApp==="gmail"){
+        const q="to="+encodeURIComponent(b.recipients)+"&subject="+encodeURIComponent(b.subject)+"&body="+encodeURIComponent(body);
+        if(/Android/i.test(navigator.userAgent||"")){
+          const m=mailtoFor(id,mode).slice(7);
+          return "intent:"+m+"#Intent;scheme=mailto;action=android.intent.action.SENDTO;package=com.google.android.gm;S.browser_fallback_url="+encodeURIComponent(gmailWeb(b,body))+";end";
+        }
+        return "googlegmail://co?"+q;
+      }
+      if(mailApp==="gmailweb") return gmailWeb(b,body);
+      return mailtoFor(id,mode);
+    }
+    function refreshLinks(){
+      document.querySelectorAll("a[data-id]").forEach(a=>{
+        a.href=linkFor(a.dataset.id,a.dataset.mode);
+        if(mailApp==="gmailweb"){a.target="_blank";a.rel="noopener"}else{a.removeAttribute("target")}
+      });
+      document.querySelectorAll("#appPick button").forEach(x=>x.classList.toggle("on",x.dataset.app===mailApp));
+    }
+    function setApp(v){mailApp=v;try{localStorage.setItem("nayaMailApp",v)}catch(e){}refreshLinks()}
     function showCopied(){const s=document.getElementById("status");s.style.display="block";clearTimeout(window._ct);window._ct=setTimeout(()=>s.style.display="none",3000)}
     const categories={"1":"Category 1: Marine Parks & Aquariums","2":"Category 2: Scientific & Marine Mammal Bodies","3":"Category 3: Government & CITES Authorities","4":"Category 4: Embassies & Diplomatic Contacts","5":"Category 5: Russian Government & National Leadership"};
 
@@ -459,8 +491,8 @@ Sincerely,
       const m=meta[id],b=batches[id],d=document.createElement("div");d.className="batch";
       const ls=langsOf(b);
       d.innerHTML=`<h2></h2><div class="to"></div><div class="row">`+
-        ls.map(l=>`<a class="btn${ls.length===1?" alt":""}" href="${mailtoFor(id,l)}" onclick="copyNow('${id}','${l}')">${ls.length===1?"Send (English)":langName[l]}</a>`).join("")+
-        (ls.length>1?`<a class="btn alt" href="${mailtoFor(id,'both')}" onclick="copyNow('${id}','both')">${ls.length>2?"All":"Both"}</a>`:"")+`</div>`;
+        ls.map(l=>`<a class="btn${ls.length===1?" alt":""}" data-id="${id}" data-mode="${l}" href="${linkFor(id,l)}">${ls.length===1?"Send (English)":langName[l]}</a>`).join("")+
+        (ls.length>1?`<a class="btn alt" data-id="${id}" data-mode="both" href="${linkFor(id,'both')}">${ls.length>2?"All":"Both"}</a>`:"")+`</div>`;
       if(window.__inapp){
         const c=document.createElement("div");c.className="copyrow";
         c.innerHTML=`<div class="copyhint">Or copy each part and paste into your email app:</div><div class="row">
@@ -472,6 +504,7 @@ Sincerely,
       d.querySelector("h2").textContent=m.title;d.querySelector(".to").textContent=m.to;
       list.appendChild(d);
     }
+    refreshLinks();
 
     (function(){
       const ua=navigator.userAgent||"";
